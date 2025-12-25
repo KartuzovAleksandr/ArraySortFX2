@@ -419,27 +419,24 @@ private void CreateCircle() {
         }
             // выбор метода сортировки
         switch ((String)SortMethod.getValue()) {
-            case "StraightSort": StraightSort();
-            break;
-            case "BubbleSort": BubbleSort();
-            break;
-            case "SelectionSort": SelectionSort();
-            break;
-            case "BucketSort": BucketSort();
-            break;
-            case "HeapSort": HeapSort();
-            break;
-            case "MergeSort": workArray=new Integer[n];
-                              MergeSort(0, n-1);
-            break;
-            case "InsertionSort": InsertionSort();
-            break;
-            case "QuickSort": ns=0;
-                              QuickSort(0, n-1);
+            case "StraightSort" -> StraightSort();
+            case "BubbleSort" -> BubbleSort();
+            case "SelectionSort" -> SelectionSort();
+            case "BucketSort" -> BucketSort();
+            case "HeapSort" -> HeapSort();
+            case "MergeSort" -> {
+                workArray=new Integer[n];
+                MergeSort(0, n-1);
+            }
+            case "InsertionSort" -> InsertionSort();
+            case "QuickSort" -> {
+                ns=0;
+                QuickSort(0, n-1);
+            }
         } 
         if (! RadioButton1.isSelected()) // кнопка RadioButton2 выбрана (отмечена)
             ReverseArray(); // инвертируем массив
-        label2.setText(Arrays.toString(m)); // вывод результируещего массива в тестовую метку label2
+        label2.setText(Arrays.toString(m)); // вывод результирующего массива в тестовую метку label2
         label3.setText("Сортировка произведена за "+ns+ " шагов");
         st.play();
         st.getChildren().clear(); // чистим анимацию
